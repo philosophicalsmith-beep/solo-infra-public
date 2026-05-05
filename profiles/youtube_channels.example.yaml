@@ -1,0 +1,17 @@
+version: 1
+updated_at: "YYYY-MM-DD"
+
+description: >
+  Example YouTube channel allowlist. Copy this file to
+  profiles/youtube_channels.yaml and customize locally.
+
+channels:
+  - channel_name: "Example Creator"
+    channel_id: "UC_REPLACE_ME"
+    feed_url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC_REPLACE_ME"
+    channel_handle: "@replace_me"
+    enabled: false
+    language_hint: "en"
+    topic_tags:
+      - "example"
+    allow_shorts: false

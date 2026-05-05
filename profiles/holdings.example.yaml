@@ -1,0 +1,8 @@
+holdings:
+  - symbol: EXAMPLE
+    name: Example Holding
+    quantity: 0
+    avg_cost: 0
+    category: stock
+    account: example_account
+    currency: USD

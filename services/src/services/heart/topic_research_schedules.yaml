@@ -1,0 +1,16 @@
+# Topic Research Heart 唤醒时刻表
+# 由 topic_research_runner.py 消费，驱动月度主题研究与 Telegram 推送
+heart:
+  schedules:
+    - skill_name: "monthly-topic-landscape"
+      cron_expr: "0 9 1 * *"
+      wake_profile: "topic_research"
+      enabled: true
+      cadence_config:
+        max_gap_hours: 744
+        watchlist_set: "default"
+        locale: "dual"
+        window_days: 30
+        depth: "standard"
+        delivery_mode: "telegram_and_kb"
+        publish_report: true

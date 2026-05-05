@@ -1,0 +1,18 @@
+version: 1
+updated_at: "YYYY-MM-DD"
+
+description: >
+  Example YouTube channel catalog. Copy this file to
+  profiles/youtube_channels.catalog.yaml and customize locally.
+
+catalog:
+  active_trial_pool:
+    - channel_name: "Example Channel"
+      channel_handle: "@example"
+      source_url: "https://www.youtube.com/@example"
+      language_hint: "en"
+      topic_tags:
+        - "example"
+      allow_shorts: false
+      rollout_stage: "local"
+      notes: "Replace locally"

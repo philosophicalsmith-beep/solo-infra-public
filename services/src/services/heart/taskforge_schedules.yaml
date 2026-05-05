@@ -1,0 +1,35 @@
+# TaskForge Heart 唤醒时刻表
+# 由 schedule_registry.py 消费，驱动 TaskForge 自动化循环
+heart:
+  schedules:
+    # 每天早上 8 点跑 daily autopilot（含提醒/Today Plan/升级/反馈）
+    - skill_name: "taskforge-daily-autopilot"
+      cron_expr: "0 8 * * *"
+      wake_profile: "taskforge"
+      enabled: true
+      cadence_config:
+        max_gap_hours: 28
+
+    # 每周一早上 9 点跑 weekly autopilot
+    - skill_name: "taskforge-weekly-autopilot"
+      cron_expr: "0 9 * * 1"
+      wake_profile: "taskforge"
+      enabled: true
+      cadence_config:
+        max_gap_hours: 180
+
+    # 每天傍晚 6 点推送提醒
+    - skill_name: "taskforge-reminders"
+      cron_expr: "0 18 * * *"
+      wake_profile: "taskforge"
+      enabled: true
+      cadence_config:
+        max_gap_hours: 28
+
+    # Telegram bot 轮询（默认关闭，需要时手动启用）
+    - skill_name: "taskforge-telegram-bot"
+      cron_expr: "*/5 * * * *"
+      wake_profile: "taskforge"
+      enabled: false
+      cadence_config:
+        max_gap_hours: 1

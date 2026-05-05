@@ -1,0 +1,54 @@
+[tool.uv.workspace]
+members = [
+    "services",
+    "solo-agent",
+    "knowledge-base",
+]
+
+[tool.uv.sources]
+codebrain = { git = "https://github.com/feelingai-team/CodeBrain.git", rev = "848dcd2f40dcc761c05330ce2487c2d35ba84518" }
+
+[dependency-groups]
+dev = [
+    "ruff>=0.12.0",
+    "mypy>=1.19.1",
+    "pytest-cov>=7.1.0",
+    "pytest-timeout>=2.4.0",
+    "codebrain[all]",
+]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+follow_imports = "silent"
+files = [
+    "knowledge-base/src/knowledge_base/config.py",
+    "knowledge-base/src/knowledge_base/extractor.py",
+    "knowledge-base/src/knowledge_base/retriever.py",
+    "knowledge-base/src/knowledge_base/qa.py",
+    "knowledge-base/src/knowledge_base/store.py",
+    "services/src/services/app/archive_staging.py",
+    "services/src/services/heart/heartbeat.py",
+    "services/src/services/freshrss/dedup.py",
+    "services/src/services/telegram/renderer.py",
+    "services/src/services/youtube/state.py",
+    "solo-agent/src/solo_agent/core/config.py",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Both files below are intentional re-export facades / runtime freeze shims:
+# imports surface symbols for backward compatibility and for tests that monkeypatch
+# them. Do NOT remove the F401 ignore without first auditing each import; instead
+# prefer narrowing scope by physically deleting individual re-exports when their
+# downstream consumers are gone.
+"solo-agent/src/solo_agent/core/fact_store.py" = ["F401"]
+"solo-agent/src/solo_agent/interfaces/cli.py" = ["F401"]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "services/tests",
+    "solo-agent/tests",
+    "knowledge-base/tests",
+]
+timeout = 30
+timeout_method = "thread"

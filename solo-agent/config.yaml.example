@@ -1,0 +1,51 @@
+llm:
+  provider: qwen
+  model: ""
+  base_url: ""
+  max_tokens: 4096
+  temperature: 0.1
+
+embedding:
+  enabled: false
+  provider: ""
+  model: ""
+  base_url: ""
+
+web_search:
+  base_url: ""
+
+knowledge_base:
+  # Production should point durable knowledge DB/vector data to NAS-backed paths.
+  # Example: "/mnt/nas/solo-infra/knowledge/knowledge_base.db"
+  db_path: "~/.solo-infra/knowledge_base.db"
+  vector_store_path: "~/.solo-infra/knowledge/vectors"
+
+knowledge_wiki:
+  # Long-lived human wiki/views should live under NAS in production.
+  # Example:
+  #   wiki_dir: "/mnt/nas/solo-infra/human/knowledge-wiki/wiki"
+  #   staging_dir: "/mnt/nas/solo-infra/human/knowledge-wiki/staging/wiki"
+  # Registered view roots are configured by environment:
+  #   KNOWLEDGE_REGISTERED_VIEWS_PATH=/mnt/nas/solo-infra/human/knowledge-views
+  # If unset, knowledge-base derives them from SOLO_ARCHIVE_PATH/human/knowledge-views.
+  wiki_dir: "~/.solo-infra/human/knowledge-wiki/wiki"
+  staging_dir: "~/.solo-infra/human/knowledge-wiki/staging/wiki"
+
+production_storage:
+  nas_mount_roots:
+    - "/mnt/nas"
+  require_nas_storage: false
+  backup_timer: "world-intelligence-backup.timer"
+  # Production example: "/mnt/nas/solo-infra/backups"
+  backup_dir: "~/.solo-infra/backups"
+  backup_include_paths:
+    - "~/.solo-infra/world-intelligence-v1.fact.db"
+    - "~/.solo-infra/knowledge_base.db"
+    - "~/.solo-infra/knowledge/vectors"
+    - "~/.solo-infra/human"
+
+state:
+  fact_db: "~/.solo-infra/world-intelligence-v1.fact.db"
+  machine_vectors: "~/.solo-infra/machine/vectors"
+  # Production example: "/mnt/nas/solo-infra/human/notes"
+  human_notes: "~/.solo-infra/human/notes"

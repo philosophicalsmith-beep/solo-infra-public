@@ -1,0 +1,111 @@
+llm:
+  provider: "example"
+  model: ""
+  base_url: ""
+  max_tokens: 4096
+  temperature: 0.3
+
+topic_research:
+  llm_model: ""
+  llm_base_url: ""
+  llm_api_key: ""
+  llm_max_tokens: 4096
+  llm_temperature: 0.2
+  llm_timeout_seconds: 120
+
+relation_llm_shadow:
+  enabled: false
+  mode: "full_cluster"
+  model: ""
+  max_pairs_per_run: 20
+  max_tokens: 600
+  timeout_seconds: 20
+  prompt_version: "relation_shadow_v2"
+
+event_resolver:
+  enabled: false
+  mode: "pairwise_llm"
+  max_candidates_per_article: 3
+  max_pairs_per_run: 16
+  max_daily_resolver_articles: 0
+  min_candidate_similarity: 0.18
+  max_tokens: 400
+  timeout_seconds: 20
+  prompt_version: "event_resolver_v1"
+
+embedding:
+  enabled: false
+  provider: ""
+  model: ""
+  base_url: ""
+  input_kind: "title_plus_entities"
+  max_pairs_per_run: 8
+  merge_threshold: 0.82
+  separate_threshold: 0.55
+
+web_search:
+  provider: ""
+  base_url: ""
+  search_depth: "basic"
+  timeout_seconds: 20
+  include_domains: []
+
+knowledge_base:
+  db_path: "~/.solo-infra/knowledge_base.db"
+  vector_store_path: "~/.solo-infra/knowledge/vectors"
+
+knowledge_wiki:
+  source_types: []
+  llm_model: ""
+  llm_base_url: ""
+  llm_api_key: ""
+  llm_timeout_seconds: 45
+  max_documents_per_run: 12
+  max_topics_per_run: 6
+
+agent:
+  max_rounds: 10
+  shadow_serial_max_rounds: 14
+  token_budget: 400000
+  write_tool_confirm: false
+
+prefilter:
+  fetch_limit: 1000
+  max_articles: 50
+  dedup_title_threshold: 0.8
+  skip_already_pushed: true
+  pushed_history_days: 7
+
+traces:
+  enabled: true
+  retention_days: 30
+
+archival:
+  enabled: false
+  score_auto_archive: 80
+  score_core_domain_archive: 70
+  score_promote_candidate: 90
+  staging_dir: ""
+  core_domain_keywords: []
+  non_archive_keywords: []
+
+daily_commit:
+  max_publish_events: 0
+  min_publish_batches: 4
+  min_publish_coverage_ratio: 0.25
+  max_readback_articles: 15
+  max_archive_exports: 10
+  parent_archive_staging_dir: ""
+  parent_archive_receipts_dir: ""
+
+taskforge:
+  enabled: true
+  auto_extract_from_briefing: false
+  auto_extract_min_score: 85
+  auto_extract_max_tasks: 5
+  default_priority: "P2"
+
+state:
+  fact_db: "~/.solo-infra/fact/solo_agent.db"
+  machine_vectors: "~/.solo-infra/machine/vectors"
+  human_notes: "~/.solo-infra/human/notes"

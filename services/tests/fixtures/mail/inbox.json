@@ -1,0 +1,26 @@
+[
+  {
+    "from": "alerts@example.com",
+    "subject": "Quarterly tax reminder",
+    "snippet": "Need to prepare tax worksheet before Friday.",
+    "received_at": "2026-04-08T21:30:00",
+    "is_unread": true,
+    "thread_id": "thread-tax-001"
+  },
+  {
+    "from": "founder@network.dev",
+    "subject": "Coffee next week?",
+    "snippet": "Would love to catch up about the new security tooling.",
+    "received_at": "2026-04-08T19:10:00",
+    "is_unread": false,
+    "thread_id": "thread-network-002"
+  },
+  {
+    "from": "alerts@example.com",
+    "subject": "Quarterly tax reminder",
+    "snippet": "Second notice: worksheet still missing.",
+    "received_at": "2026-04-09T07:15:00",
+    "is_unread": true,
+    "thread_id": "thread-tax-001"
+  }
+]

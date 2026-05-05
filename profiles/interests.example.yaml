@@ -1,0 +1,34 @@
+version: 1
+updated_at: "YYYY-MM-DD"
+
+description: >
+  Describe the topics, domains, and signals this local installation should
+  prioritize. Copy this file to profiles/interests.yaml and customize locally.
+
+domains:
+  technology:
+    weight: 0.8
+    keywords:
+      - AI
+      - infrastructure
+      - open source
+  finance:
+    weight: 0.5
+    keywords:
+      - markets
+      - macro
+  world:
+    weight: 0.5
+    keywords:
+      - geopolitics
+      - security
+
+urgent_triggers:
+  - pattern: "critical|breaking|outage"
+    min_score_override: 90
+
+scoring_rules:
+  high_relevance: ">=80"
+  medium_relevance: "60-79"
+  low_relevance: "<60"
+  output_threshold: 60

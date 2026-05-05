@@ -1,0 +1,59 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v4
+      - run: uv sync --dev
+      - run: uv tool run ruff check services/src solo-agent/src knowledge-base/src
+      - run: SQLITE_SCHEMA_GUARD_REPORT_DIR=.artifacts/sqlite-schema-guard ./scripts/run_sqlite_schema_guard.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sqlite-schema-guard-reports
+          path: .artifacts/sqlite-schema-guard
+          if-no-files-found: ignore
+      - run: uv run mypy
+      - run: uv run python -m compileall -q services/src solo-agent/src knowledge-base/src
+
+  workspace-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v4
+      - run: uv sync --dev
+      - run: PYTHONPATH=services/src:solo-agent/src uv run pytest services/tests solo-agent/tests --cov=services --cov=solo_agent --cov-report=term-missing:skip-covered --cov-fail-under=84 --timeout=60
+
+  knowledge-base-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v4
+      - run: uv sync --dev
+        working-directory: knowledge-base
+      - run: uv run pytest tests --cov=src/knowledge_base --cov-report=term-missing:skip-covered --cov-fail-under=70 --timeout=60
+        working-directory: knowledge-base

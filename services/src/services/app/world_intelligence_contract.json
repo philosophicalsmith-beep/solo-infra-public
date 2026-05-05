@@ -1,0 +1,53 @@
+{
+  "contract_name": "world_intelligence_bundle_v1",
+  "family": "world_intelligence_bundle",
+  "payload_modes": [
+    "world_intelligence_bundle"
+  ],
+  "required_fields": [
+    "window",
+    "summary",
+    "priority_queue",
+    "category_views",
+    "read_archive",
+    "weak_signals",
+    "quality_report"
+  ],
+  "compat_fields": [
+    "headline",
+    "top_events",
+    "categories",
+    "classification_review_queue"
+  ],
+  "required_event_fields": [
+    "event_id",
+    "title_cn",
+    "title_original",
+    "summary_cn",
+    "main_category",
+    "topic_tags",
+    "source_count",
+    "rough_authority_count",
+    "sources",
+    "importance_judgement",
+    "continuity_state",
+    "why_included"
+  ],
+  "required_state_fields": [
+    "read_state",
+    "attention_state",
+    "frontdoor_state",
+    "first_seen_at",
+    "last_seen_at",
+    "last_material_update_at"
+  ],
+  "coverage_statuses": [
+    "covered",
+    "quiet",
+    "possibly_coverage_gap"
+  ],
+  "source_health_statuses": [
+    "healthy",
+    "degraded_source"
+  ]
+}
